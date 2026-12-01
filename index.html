@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2635a4">
+  <title>ERICA PASS · 단과대학 제휴 가이드</title>
+  <meta name="description" content="한양대학교 ERICA 단과대학별 제휴 업체와 학생 혜택을 찾아보는 캠퍼스 가이드">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="ERICA PASS 처음으로"><span class="brand-mark" aria-hidden="true"></span>ERICA PASS</a>
+      <a class="campus-link" href="https://goerica.hanyang.ac.kr/admission/html/campus/major.asp" target="_blank" rel="noopener noreferrer" aria-label="한양대학교 ERICA 대학 안내, 새 창">한양대학교 ERICA <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="empty">단과대학과 업체 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    <div id="home">
+      <section class="hero" aria-labelledby="home-title">
+        <div class="hero-copy">
+          <p class="hero-kicker">캠퍼스 제휴 가이드</p>
+          <h1 id="home-title" tabindex="-1">우리 단과대,<br><em>어디서 할인받지?</em></h1>
+          <p>소속 단과대학을 고르고 식당부터 놀거리까지 찾아보세요.</p>
+        </div>
+        <div class="ticket-art" aria-hidden="true">
+          <div class="ticket ticket-back"></div>
+          <div class="ticket ticket-front">
+            <div class="ticket-print"><b>ERICA<br>PASS</b><small>CAMPUS BENEFITS</small><span class="ticket-star">✦</span></div>
+            <div class="ticket-stub"><span class="barcode"></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="directory" id="directory" aria-labelledby="directory-title">
+        <div class="section-head">
+          <div class="section-title"><h2 id="directory-title" tabindex="-1">단과대학 선택</h2><span class="count" id="college-count" role="status"></span></div>
+          <label class="search"><input type="search" id="college-search" placeholder="단과대학 이름 검색" aria-label="단과대학 이름 검색" autocomplete="off"></label>
+        </div>
+        <div class="grid" id="colleges"></div>
+        <div class="empty" id="no-colleges" hidden>검색 결과가 없어요. 대학 이름의 일부로 다시 찾아보세요.<br><button class="reset" id="clear-search" type="button">전체 대학 보기</button></div>
+      </section>
+    </div>
+
+    <section id="college-page" aria-labelledby="college-title" hidden>
+      <a class="back" href="#directory"><span aria-hidden="true">←</span> 다른 단과대학 선택</a>
+      <div class="college-banner">
+        <p class="overline">단과대학 제휴 안내</p>
+        <h1 id="college-title" tabindex="-1"></h1>
+        <p class="demo-note" id="college-intro"></p><p class="period-note" id="period-note" hidden></p>
+      </div>
+      <details class="notice-sources" id="notice-sources"><summary id="notice-summary">학생회 제휴 공지</summary><ul id="notice-list"></ul></details>
+      <div class="filters" id="filters" role="group" aria-label="업종 선택"></div>
+      <div class="section-head shop-head"><div class="section-title"><h2 id="results-title">전체 업체</h2><span class="count" id="partner-count" role="status"></span></div><label class="search shop-search"><input id="shop-search" type="search" aria-label="업체명 검색" placeholder="업체명 검색" autocomplete="off"></label></div>
+      <div class="grid shop-grid" id="partners"></div>
+      <div class="empty" id="no-partners" hidden><p>이 업종에는 아직 등록된 업체가 없어요.</p><button type="button" class="reset" id="all-partners">전체 업체 보기</button></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><b>ERICA PASS</b><span>한양대학교 ERICA · 오픈소스SW 팀 프로젝트</span></div></footer>
+
+  <!-- 카드를 한 장씩 복제해 내용을 채웁니다. 카드의 구성이나 문구는 이곳에서 수정하세요. -->
+  <template id="college-template">
+    <a class="college-card"><span class="emblem" aria-hidden="true"></span><span class="college-info"><strong class="college-name"></strong><span class="college-count"></span></span><span class="card-arrow" aria-hidden="true">→</span></a>
+  </template>
+  <template id="partner-template">
+    <article class="shop">
+      <span class="shop-category"></span><h3></h3><p class="benefit"></p>
+      <details><summary>이용 조건 및 원문</summary><p class="terms"></p><p class="context-line"></p><p class="detail-footer"><a class="source-link" target="_blank" rel="noopener noreferrer">해당 카드 보기 ↗</a></p></details>
+    </article>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
