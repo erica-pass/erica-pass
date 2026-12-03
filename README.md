@@ -2,11 +2,28 @@
 
 한양대학교 ERICA 학생을 위한 단과대학별 제휴 혜택 안내 서비스입니다.
 
-## 서비스 바로가기
+[ERICA PASS 웹페이지 열기](https://erica-pass.github.io/erica-pass/)
 
-[ERICA PASS 열기](https://erica-pass.github.io/erica-pass/)
+## 프로젝트 소개
 
-## 프로젝트
+같은 매장에서도 소속 단과대학에 따라 혜택과 이용 조건이 다릅니다. ERICA PASS는 학생회마다 흩어져 있던 제휴 공지를 한곳에 모아, 학생이 자기 단과대학의 혜택을 찾아볼 수 있도록 만든 오픈소스SW 팀 프로젝트입니다. 2026년 학생회 제휴 안내 게시물 39건을 바탕으로 10개 단과대학·칼리지의 제휴 정보를 정리했습니다.
 
-- 제휴 정보와 화면은 이 저장소에서 관리합니다.
-- GitHub의 README 미리보기에서는 JavaScript가 실행되지 않아 앱 내부에서 생성되는 제휴 링크가 표시되지 않습니다. 위 서비스 링크를 열면 제휴 공지와 업체별 링크를 확인할 수 있습니다.
+## 이용 방법
+
+1. 첫 화면에서 소속 단과대학을 선택합니다. 검색창에 `공대`, `소융대` 같은 약칭을 입력해도 됩니다.
+2. 한식, 중식, 일식, 양식, 카페, 디저트, 놀거리 등 원하는 업종을 고르거나 업체명을 검색합니다.
+3. 업체 카드의 **이용 조건 및 원문**을 열면 적용 기간, 학생증 제시 등 이용 조건과 해당 학생회 공지를 확인할 수 있습니다.
+
+## 기여 내역
+
+팀에서 소속 단과대학을 먼저 고르고 업종별로 업체를 찾는 이용 흐름을 기획하고, 단과대학별 학생회 공지 링크를 수집했습니다.
+
+| 기여자 | 작업 내용 | 작업 기록 |
+| --- | --- | --- |
+| [@erica-pass](https://github.com/erica-pass) | 단과대학별 업체 데이터와 검색 화면을 저장소에 추가하고, 화면 스타일과 README의 서비스 링크를 반영했습니다. | [업체 데이터·검색 화면](https://github.com/erica-pass/erica-pass/commit/acfb771adcad5dbd155fa0f12c61d3873ca57347) · [화면 스타일](https://github.com/erica-pass/erica-pass/commit/e108e92a57599725efc4fcaf1e8eea44f92539e7) · [서비스 링크](https://github.com/erica-pass/erica-pass/commit/a4a769bf7d5d2102edfbb134e886d36e324bae9d) |
+
+GitHub Copilot은 단일 HTML 파일에 화면과 데이터를 통합하고 GitHub Pages 배포 설정을 작성하는 데 보조 도구로 사용했습니다. [HTML 통합 및 배포 설정](https://github.com/erica-pass/erica-pass/commit/b220c75877df79bd766667ffd78579f64de37e53)
+
+## 실행 및 배포
+
+HTML, CSS, JavaScript로 구현했으며 GitHub Pages에서 배포합니다. 제휴 정보와 화면은 이 저장소에서 관리합니다. 배포에 사용하는 [index.html](./index.html)은 브라우저에서 직접 열어도 실행됩니다.
