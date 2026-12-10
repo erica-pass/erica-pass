@@ -979,7 +979,7 @@
           searchKey(offer.name), offer.benefit, offer.terms,
           offer.notice.period, offer.notice.rule
         ]);
-        if (!groups.has(key)) groups.set(key, []);
+        if (!groups.has(key)) groups.set(key, []); 
         groups.get(key).push(offer);
       }
 
