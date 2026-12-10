@@ -1021,7 +1021,7 @@ function fuzzyMatch(name, query) {
       const query = searchKey(byId("shop-search").value);
       const matches = activeCollege.offers.filter(offer =>
         (activeCategory === "전체" || offer.category === activeCategory) &&
-        searchKey(offer.name).includes(query)
+        fuzzyMatch(offer.name, query)
       );
 
       // 같은 업체가 카페와 술집 공지에 같은 혜택으로 실리면 카드 하나에 원문을 모두 표시합니다.
