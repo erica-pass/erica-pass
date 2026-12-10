@@ -136,3 +136,47 @@ footer { margin-top: 5px; border-top: 1px solid var(--line); color: var(--muted)
   .footer-inner { flex-wrap: wrap; justify-content: flex-start; gap: 6px 14px; padding-block: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* 버튼 인터랙션 개선 */
+.filter,
+.reset {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.filter:hover,
+.filter:focus-visible {
+  background: #eef0ff;
+  color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgb(41 57 166 / 10%);
+}
+
+.filter[aria-pressed="true"]:hover,
+.filter[aria-pressed="true"]:focus-visible {
+  background: #1d2b89;
+  color: #ffffff;
+}
+
+.reset:hover,
+.reset:focus-visible {
+  background: #eef0ff;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter,
+  .reset {
+    transition: none;
+  }
+
+  .filter:hover,
+  .filter:focus-visible,
+  .reset:hover,
+  .reset:focus-visible {
+    transform: none;
+  }
+}
