@@ -812,6 +812,39 @@
       return value.normalize("NFC").toLowerCase().replace(/[\s&·]+/g, "");
     }
 
+    // 삽입·삭제·변경·인접 글자 교환을 허용하는 편집 거리
+    function editDistance(a, b) {
+      const dp = Array.from({ length: a.length + 1 },
+        (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i === 0 ? j : j === 0 ? i : 0));
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          // 인접한 두 글자의 순서가 바뀐 경우도 오타 1회로 계산
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+          }
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    // 정확한 업체명, 부분 일치, 오타 후보 순으로 검색 결과 표시
+    function shopMatchRank(name, query) {
+      const target = searchKey(name);
+      const keyword = searchKey(query);
+      if (!keyword) return 0;
+      if (target === keyword) return 0;
+      if (target.includes(keyword)) return 1;
+      if (keyword.length < 3) return Infinity;
+      for (let size = keyword.length - 1; size <= keyword.length + 1; size++) {
+        for (let i = 0; i <= target.length - size; i++) {
+          if (editDistance(target.slice(i, i + size), keyword) <= 1) return 2;
+        }
+      }
+      return Infinity;
+    }
+
     function makeElement(tag, className, text) {
       const element = document.createElement(tag);
       if (className) element.className = className;
@@ -967,10 +1000,12 @@
 
     function renderShops() {
       const query = searchKey(byId("shop-search").value);
-      const matches = activeCollege.offers.filter(offer =>
-        (activeCategory === "전체" || offer.category === activeCategory) &&
-        searchKey(offer.name).includes(query)
-      );
+      const matches = activeCollege.offers
+        .filter(offer => activeCategory === "전체" || offer.category === activeCategory)
+        .map(offer => ({ offer, rank: shopMatchRank(offer.name, query) }))
+        .filter(result => Number.isFinite(result.rank))
+        .sort((a, b) => a.rank - b.rank)
+        .map(result => result.offer);
 
       // 같은 업체가 카페와 술집 공지에 같은 혜택으로 실리면 카드 하나에 원문을 모두 표시합니다.
       const groups = new Map();
@@ -979,7 +1014,7 @@
           searchKey(offer.name), offer.benefit, offer.terms,
           offer.notice.period, offer.notice.rule
         ]);
-        if (!groups.has(key)) groups.set(key, []); 
+        if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(offer);
       }
 
