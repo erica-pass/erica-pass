@@ -811,6 +811,58 @@
     function searchKey(value) {
       return value.normalize("NFC").toLowerCase().replace(/[\s&·]+/g, "");
     }
+ // 두 문자열의 오타 차이를 계산하는 함수
+function editDistance(a, b) {
+  const dp = Array.from(
+    { length: a.length + 1 },
+    () => Array(b.length + 1).fill(0)
+  );
+
+  for (let i = 0; i <= a.length; i++) {
+    dp[i][0] = i;
+  }
+
+  for (let j = 0; j <= b.length; j++) {
+    dp[0][j] = j;
+  }
+
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] +
+          (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+
+  return dp[a.length][b.length];
+}
+
+// 업체명 오타 허용 검색
+function fuzzyMatch(name, query) {
+  const target = searchKey(name);
+  const keyword = searchKey(query);
+
+  if (target.includes(keyword)) return true;
+
+  // 짧은 검색어의 무분별한 검색 결과 방지
+  if (keyword.length < 3) return false;
+
+  for (let size = keyword.length - 1;
+       size <= keyword.length + 1; size++) {
+    for (let i = 0; i <= target.length - size; i++) {
+      const part = target.slice(i, i + size);
+
+      if (editDistance(part, keyword) <= 1) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
 
     function makeElement(tag, className, text) {
       const element = document.createElement(tag);
