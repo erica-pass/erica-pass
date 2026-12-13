@@ -18,6 +18,18 @@
 
 팀에서 소속 단과대학을 먼저 고르고 업종별로 업체를 찾는 이용 흐름을 기획하고, 단과대학별 학생회 공지 링크를 수집했습니다.
 
+
+## 팀원별 기여 내역
+
+| 이름 | 담당 역할 | 세부 기여 내용 |
+| --- | --- | --- |
+| 박시우 | 프로젝트 총괄 및 개발 | 웹사이트 구현, GitHub 저장소 관리, Issue 및 PR 관리, GitHub Pages 배포 |
+| 박서언 | 서비스 기획 | 웹사이트 기능 구성, 사용자 이용 흐름 설계 |
+| 김민성 | 자료 조사 | 단과대학별 학생회 제휴 정보 및 업체 자료 수집 |
+| 이세한 | 데이터 정리 | 제휴 업체 업종 분류, 혜택 및 이용 조건 정리 |
+| 손영재 | UI/UX 및 테스트 | 웹사이트 디자인 개선, 모바일 환경 및 기능 점검 |
+
+
 | 기여자 | 작업 내용 | 작업 기록 |
 | --- | --- | --- |
 | [@erica-pass](https://github.com/erica-pass) | 단과대학별 업체 데이터와 검색 화면을 저장소에 추가하고, 화면 스타일과 README의 서비스 링크를 반영했습니다. | [업체 데이터·검색 화면](https://github.com/erica-pass/erica-pass/commit/acfb771adcad5dbd155fa0f12c61d3873ca57347) · [화면 스타일](https://github.com/erica-pass/erica-pass/commit/e108e92a57599725efc4fcaf1e8eea44f92539e7) · [서비스 링크](https://github.com/erica-pass/erica-pass/commit/a4a769bf7d5d2102edfbb134e886d36e324bae9d) |
