@@ -24,6 +24,17 @@
 
 GitHub Copilot은 단일 HTML 파일에 화면과 데이터를 통합하고 GitHub Pages 배포 설정을 작성하는 데 보조 도구로 사용했습니다. [HTML 통합 및 배포 설정](https://github.com/erica-pass/erica-pass/commit/b220c75877df79bd766667ffd78579f64de37e53)
 
+## 주요 기능 개선 및 협업 기록
+
+| 작업 내용 | Issue | Pull Request |
+| --- | --- | --- |
+| 업체명 오타 허용 검색 기능 개선 | [Issue #1](https://github.com/erica-pass/erica-pass/issues/1) | [PR #4](https://github.com/erica-pass/erica-pass/pull/4) |
+| 모바일 검색 및 공지 링크 사용성 개선 | [Issue #3](https://github.com/erica-pass/erica-pass/issues/3) | [PR #5](https://github.com/erica-pass/erica-pass/pull/5) |
+
+각 기능별로 작업 브랜치를 생성하고 코드 수정, Commit, Pull Request, Merge 과정을 진행했습니다.
+
+업체명 오타 검색 기능의 코드 개선에는 ChatGPT를 보조 도구로 활용했습니다.
+
 ## 실행 및 배포
 
 HTML, CSS, JavaScript로 구현했으며 GitHub Pages에서 배포합니다. 제휴 정보와 화면은 이 저장소에서 관리합니다. 배포에 사용하는 [index.html](./index.html)은 브라우저에서 직접 열어도 실행됩니다.
